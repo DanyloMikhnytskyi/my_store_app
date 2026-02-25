@@ -10,6 +10,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import Link from "next/link";
+import { TypographyH3, TypographyMuted } from "@/components/ui/typography";
 
 const components: { title: string; href: string; description?: string }[] = [
   {
@@ -31,11 +32,11 @@ const components: { title: string; href: string; description?: string }[] = [
 export function Header() {
   return (
     <header className="w-full">
-      <nav className="container mx-auto px-4">
-        <NavigationMenu className="w-full">
-          <div className="flex items-center justify-between py-4">
-            <Link href="/" className="text-xl font-bold">
-              My Store
+      <div className="container mx-auto px-4">
+        <NavigationMenu className="width-100%">
+          <div className="flex items-center justify-between py-4 p-2">
+            <Link href="/">
+              <TypographyH3 className="m-0">My Store</TypographyH3>
             </Link>
 
             <NavigationMenuList className="flex items-center gap-2">
@@ -54,9 +55,9 @@ export function Header() {
                           >
                             <div className="text-sm font-medium">{c.title}</div>
                             {c.description && (
-                              <p className="text-muted-foreground text-sm">
+                              <TypographyMuted className="m-0">
                                 {c.description}
-                              </p>
+                              </TypographyMuted>
                             )}
                           </Link>
                         </NavigationMenuLink>
@@ -95,7 +96,7 @@ export function Header() {
             </NavigationMenuList>
           </div>
         </NavigationMenu>
-      </nav>
+      </div>
     </header>
   );
 }
