@@ -2,6 +2,7 @@ import ProductPage from "@/components/ProductPage/ProductPage";
 import { supabase } from "@/lib/supabase";
 
 async function getProductBySlug(slug: string) {
+  console.log("Searching for product with slug:", slug);
   const { data, error } = await supabase
     .from("products")
     .select("*")
@@ -13,18 +14,24 @@ async function getProductBySlug(slug: string) {
     return null;
   }
 
+  console.log("Found product:", data);
   return data;
 }
 
 export default async function ProductPageWrapper({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const product = await getProductBySlug(params.slug);
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
 
   if (!product) {
-    return <p className="text-muted-foreground">Product not found.</p>;
+    return (
+      <p className="text-muted-foreground">
+        Product not found for slug: {slug}
+      </p>
+    );
   }
 
   return <ProductPage product={product} />;

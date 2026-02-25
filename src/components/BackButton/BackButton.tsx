@@ -8,7 +8,7 @@ export function BackButton() {
 
   return (
     <Button variant="outline" onClick={() => router.back()} className="w-full">
-      Назад
+      Back to Shop
     </Button>
   );
 }
