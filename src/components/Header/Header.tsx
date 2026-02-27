@@ -31,15 +31,15 @@ const components: { title: string; href: string; description?: string }[] = [
 ];
 export function Header() {
   return (
-    <header className="w-full">
+    <header className="w-full" suppressHydrationWarning>
       <div className="container mx-auto px-4">
-        <NavigationMenu className="width-100%">
-          <div className="flex items-center justify-between py-4 p-2">
+        <NavigationMenu className="w-full" suppressHydrationWarning>
+          <div className="flex items-center py-4 p-2">
             <Link href="/">
               <TypographyH3 className="m-0">My Store</TypographyH3>
             </Link>
 
-            <NavigationMenuList className="flex items-center gap-2">
+            <NavigationMenuList className="flex items-center gap-6 w-full ml-8">
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={navigationMenuTriggerStyle()}>
                   Shop
@@ -93,6 +93,17 @@ export function Header() {
                   <Link href="/cart">Cart</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
+
+              <div className="ml-auto">
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    asChild
+                    className={`${navigationMenuTriggerStyle()} ml-auto`}
+                  >
+                    <Link href="/login">Login</Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </div>
             </NavigationMenuList>
           </div>
         </NavigationMenu>
