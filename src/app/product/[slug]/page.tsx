@@ -1,4 +1,4 @@
-import ProductPage from "@/components/ProductPage/ProductPage";
+import { ProductPage } from "@/components/ProductPage/ProductPage";
 import { supabase } from "@/lib/supabase";
 
 async function getProductBySlug(slug: string) {

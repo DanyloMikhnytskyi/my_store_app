@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/navigation-menu";
 import Link from "next/link";
 import { TypographyH3, TypographyMuted } from "@/components/ui/typography";
+import { useAuth } from "@/hooks/UseAuth";
+import { Button } from "@/components/ui/button";
 
 const components: { title: string; href: string; description?: string }[] = [
   {
@@ -29,7 +31,14 @@ const components: { title: string; href: string; description?: string }[] = [
     description: "Hats, socks, and more",
   },
 ];
+
 export function Header() {
+  const { user, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
+
   return (
     <header className="w-full" suppressHydrationWarning>
       <div className="container mx-auto px-4">
@@ -94,15 +103,24 @@ export function Header() {
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
-              <div className="ml-auto">
-                <NavigationMenuItem>
-                  <NavigationMenuLink
-                    asChild
-                    className={`${navigationMenuTriggerStyle()} ml-auto`}
-                  >
-                    <Link href="/login">Login</Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
+              <div className="ml-auto flex items-center gap-4">
+                {user ? (
+                  <>
+                    <span className="text-sm text-gray-600">{user.email}</span>
+                    <Button variant="outline" onClick={handleSignOut}>
+                      Logout
+                    </Button>
+                  </>
+                ) : (
+                  <NavigationMenuItem>
+                    <NavigationMenuLink
+                      asChild
+                      className={navigationMenuTriggerStyle()}
+                    >
+                      <Link href="/login">Login</Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                )}
               </div>
             </NavigationMenuList>
           </div>

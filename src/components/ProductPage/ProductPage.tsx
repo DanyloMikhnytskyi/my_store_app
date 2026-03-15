@@ -9,7 +9,7 @@ interface ProductPageProps {
   product: Product;
 }
 
-export default function ProductPage({ product }: ProductPageProps) {
+export function ProductPage({ product }: ProductPageProps) {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto py-12 px-4">
